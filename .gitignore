@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/*.db
+data/diagnostics.json
+data/refresh_status.json
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+.DS_Store

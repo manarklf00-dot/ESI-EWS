@@ -1,0 +1,442 @@
+[
+  {
+    "id": 519,
+    "date": "2026-04-03",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -0.10007158913099841,
+    "crowding": -0.8946399651884529,
+    "interaction": 0.08952804301650957,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 518,
+    "date": "2026-03-27",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -0.17254972759396067,
+    "crowding": -1.3659808027118114,
+    "interaction": 0.2356996154065028,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 517,
+    "date": "2026-03-20",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -0.798668694779731,
+    "crowding": -0.9431347690716708,
+    "interaction": 0.7532522150158544,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 516,
+    "date": "2026-03-13",
+    "alert_level": "high",
+    "probability": 0.75,
+    "esi": -1.3294938486794041,
+    "crowding": -0.6858792941989066,
+    "interaction": 0.9118723025740176,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 515,
+    "date": "2026-03-06",
+    "alert_level": "high",
+    "probability": 0.9059402696642678,
+    "esi": -1.1008871043308228,
+    "crowding": -0.9424792433088207,
+    "interaction": 1.0375632450581527,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 514,
+    "date": "2026-02-27",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": 1.4094164793127697,
+    "crowding": -0.8016042469166929,
+    "interaction": -1.1297942354914894,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 513,
+    "date": "2026-02-20",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": 1.182760261192,
+    "crowding": -0.35869655980560444,
+    "interaction": -0.4242520367643486,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 512,
+    "date": "2026-02-13",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": 1.425390873335175,
+    "crowding": -0.8035138606364276,
+    "interaction": -1.1453213235494757,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 511,
+    "date": "2026-02-06",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": 1.2948585216421744,
+    "crowding": -0.7952673594911875,
+    "interaction": -1.0297587174210348,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 510,
+    "date": "2026-01-30",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": 1.7684890880065907,
+    "crowding": -0.8613609716146844,
+    "interaction": -1.523307479135324,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 509,
+    "date": "2026-01-23",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": 1.9733507254170566,
+    "crowding": -0.5307290674255414,
+    "interaction": -1.04731459020411,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 508,
+    "date": "2026-01-02",
+    "alert_level": "elevated",
+    "probability": 0.5882352941176471,
+    "esi": 1.1620082334239261,
+    "crowding": -0.45842745057031054,
+    "interaction": -0.5326964719902407,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 507,
+    "date": "2025-12-19",
+    "alert_level": "elevated",
+    "probability": 0.5882352941176471,
+    "esi": 0.3682959057827383,
+    "crowding": -0.2885656843231975,
+    "interaction": -0.10627756008562775,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 506,
+    "date": "2025-10-31",
+    "alert_level": "elevated",
+    "probability": 0.5882352941176471,
+    "esi": 0.01802701990123924,
+    "crowding": 0.7323338080869306,
+    "interaction": 0.013201796132733418,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 505,
+    "date": "2025-10-17",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": 0.15613923977876737,
+    "crowding": 0.15075422823274778,
+    "interaction": 0.023538650589696026,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 504,
+    "date": "2025-10-10",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": 0.382016867672305,
+    "crowding": 0.07952103321202061,
+    "interaction": 0.030378376021721453,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 503,
+    "date": "2025-10-03",
+    "alert_level": "elevated",
+    "probability": 0.5882352941176471,
+    "esi": 1.33884953456991,
+    "crowding": 0.19225989323005757,
+    "interaction": 0.25740706856752316,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 502,
+    "date": "2025-08-01",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -1.0439133060285017,
+    "crowding": 0.8699458525759016,
+    "interaction": -0.9081480510282931,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 501,
+    "date": "2025-05-30",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -1.4101829450890986,
+    "crowding": 0.3216158262240729,
+    "interaction": -0.4535371530119269,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 500,
+    "date": "2025-05-23",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -1.4011082483930655,
+    "crowding": -0.3808155857088729,
+    "interaction": 0.5335638582533382,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 499,
+    "date": "2025-04-25",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -1.5228033138669583,
+    "crowding": -1.3357077582999068,
+    "interaction": 2.0340202006969044,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 498,
+    "date": "2025-04-18",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -1.8554566556302707,
+    "crowding": -2.004301515446258,
+    "interaction": 3.7188945867245975,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 497,
+    "date": "2025-04-11",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -2.5227606016863833,
+    "crowding": -1.5769700381784497,
+    "interaction": 3.9783178823564644,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 496,
+    "date": "2025-03-28",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -0.27973592994632634,
+    "crowding": -2.109477133453968,
+    "interaction": 0.5900965476272565,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 495,
+    "date": "2025-03-21",
+    "alert_level": "elevated",
+    "probability": 0.5882352941176471,
+    "esi": -0.10076267867599549,
+    "crowding": -1.776174657799205,
+    "interaction": 0.17897211631626755,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 494,
+    "date": "2025-03-14",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -0.038646199641399745,
+    "crowding": -2.240399976954565,
+    "interaction": 0.0865829447859735,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 493,
+    "date": "2025-03-07",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -1.3234618272183203,
+    "crowding": -1.9415733961793415,
+    "interaction": 2.569598274585991,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 492,
+    "date": "2025-01-10",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -2.123416305858724,
+    "crowding": -0.45048636463220354,
+    "interaction": 0.9565700922270397,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 491,
+    "date": "2025-01-03",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -1.8576964110268714,
+    "crowding": 0.015447212965137402,
+    "interaction": -0.02869623208570351,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 490,
+    "date": "2024-12-27",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -2.1425417400558664,
+    "crowding": 0.1457307206057486,
+    "interaction": -0.3122341517062359,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 489,
+    "date": "2024-12-20",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -2.1750510266197782,
+    "crowding": 0.16031868125780852,
+    "interaction": -0.3487013122561254,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 488,
+    "date": "2024-11-15",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -1.5226670200317773,
+    "crowding": -0.4308000023291826,
+    "interaction": 0.6559649557762592,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 487,
+    "date": "2024-11-01",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -1.3161450635384702,
+    "crowding": 0.23533144729426775,
+    "interaction": -0.3097303226517142,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 486,
+    "date": "2024-10-25",
+    "alert_level": "elevated",
+    "probability": 0.5882352941176471,
+    "esi": -1.1138234228276056,
+    "crowding": 0.015979801354003436,
+    "interaction": -0.017798677040221315,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 485,
+    "date": "2024-10-04",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -1.1125650413127608,
+    "crowding": -1.290522460789535,
+    "interaction": 1.4357901749033546,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 484,
+    "date": "2024-09-27",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -1.313809487780905,
+    "crowding": -0.8517243788908073,
+    "interaction": 1.119003569961041,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 483,
+    "date": "2024-09-20",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -0.7545438522484531,
+    "crowding": -1.0247491884789601,
+    "interaction": 0.7732182002633907,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 482,
+    "date": "2024-09-13",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -0.803740643794678,
+    "crowding": -1.2340165210694418,
+    "interaction": 0.991829233097622,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 481,
+    "date": "2024-09-06",
+    "alert_level": "high",
+    "probability": 0.6666666666666666,
+    "esi": -2.131716403556204,
+    "crowding": -1.5197200285148016,
+    "interaction": 3.2396121135979046,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 480,
+    "date": "2024-08-30",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -0.2707281665529321,
+    "crowding": -0.3823314938676138,
+    "interaction": 0.10350790435022267,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 479,
+    "date": "2024-08-23",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": -0.009931772460438484,
+    "crowding": -0.4911287319777281,
+    "interaction": 0.004877778814786474,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 478,
+    "date": "2024-08-16",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": 0.6266930470217992,
+    "crowding": -0.21081527109772685,
+    "interaction": -0.1321164646029611,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 477,
+    "date": "2024-08-09",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": 0.885858197679486,
+    "crowding": -0.6450898594097834,
+    "interaction": -0.5714581401980637,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  },
+  {
+    "id": 476,
+    "date": "2024-08-02",
+    "alert_level": "elevated",
+    "probability": 0.618421052631579,
+    "esi": 0.5224264366147365,
+    "crowding": -0.6673797797118601,
+    "interaction": -0.34865684018359494,
+    "note": "Elevated synchronization \u00d7 institutional crowding"
+  }
+]

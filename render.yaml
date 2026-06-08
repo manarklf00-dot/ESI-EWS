@@ -1,0 +1,21 @@
+# Render Blueprint — esi-ews-api
+# Deploy: render blueprint apply (after render login)
+
+services:
+  - type: web
+    name: esi-ews-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: bash start.sh
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+      - key: ESI_REFRESH_ON_START
+        value: "true"
+      - key: ESI_REFRESH_DAY
+        value: fri
+      - key: ESI_REFRESH_HOUR
+        value: "12"

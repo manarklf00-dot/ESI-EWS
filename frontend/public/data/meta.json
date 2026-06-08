@@ -1,0 +1,35 @@
+{
+  "data_source": "yahoo_finance",
+  "forecast_date": "2026-06-05",
+  "exported_at": "2026-06-08T11:47:10.673403+00:00",
+  "mock_data": false,
+  "market": {
+    "source": "yahoo_finance",
+    "latest_market_date": "2026-06-08",
+    "age_days": 0,
+    "tickers": 17,
+    "rows": 48875,
+    "validated_at": "2026-06-08T11:25:06.071503+00:00"
+  },
+  "diagnostics": {
+    "granger": {
+      "min_pvalue": 0.004949147031315955,
+      "best_lag": 1,
+      "conclusion": "leads"
+    },
+    "interaction_lr": {
+      "lr_statistic": 0.6867930247951222,
+      "pvalue": 0.4072573385544688,
+      "interaction_significant": false
+    },
+    "train_stress_rate": 0.49808429118773945,
+    "test_stress_rate": 0.13966480446927373,
+    "data_source": "yahoo_finance",
+    "alert_thresholds": {
+      "watch": 0.4,
+      "elevated": 0.5,
+      "high": 0.62
+    },
+    "optimal_train_threshold": 0.5
+  }
+}
