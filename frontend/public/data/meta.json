@@ -1,7 +1,7 @@
 {
   "data_source": "thesis_panel",
   "forecast_date": "2026-05-29",
-  "exported_at": "2026-06-08T16:49:05.422729+00:00",
+  "exported_at": "2026-06-08T17:20:00.222112+00:00",
   "mock_data": false,
   "market": {
     "source": "thesis_panel",
@@ -22,28 +22,28 @@
       "retail": true,
       "retail:retail_sentiment": 335
     },
-    "validated_at": "2026-06-08T16:49:04.651407+00:00"
+    "validated_at": "2026-06-08T17:19:59.126059+00:00"
   },
   "diagnostics": {
     "granger": {
-      "min_pvalue": 0.6738711454062002,
-      "best_lag": 1,
+      "min_pvalue": 0.5635425419205218,
+      "best_lag": 3,
       "conclusion": "no_granger"
     },
     "interaction_lr": {
-      "lr_statistic": 2.8144589217397993,
-      "pvalue": 0.09341839157278653,
+      "lr_statistic": 0.812913464105435,
+      "pvalue": 0.36726028372281627,
       "interaction_significant": false
     },
-    "train_stress_rate": 0.6688311688311688,
+    "train_stress_rate": 0.6511627906976745,
     "test_stress_rate": 0.3615819209039548,
     "data_source": "thesis_panel",
     "alert_thresholds": {
-      "watch": 0.6241379310344828,
-      "elevated": 0.7241379310344828,
-      "high": 0.8441379310344828
+      "watch": 0.5666666666666667,
+      "elevated": 0.6666666666666666,
+      "high": 0.7866666666666666
     },
-    "optimal_train_threshold": 0.7241379310344828,
+    "optimal_train_threshold": 0.6666666666666666,
     "data_quality": {
       "forecast_date": "2026-05-29",
       "overall": "fallback",
@@ -61,7 +61,7 @@
           "sources": "CBOE equity put/call"
         },
         "crowding": {
-          "status": "fresh",
+          "status": "partial",
           "sources": "SEC 13F sector IOp"
         }
       },
@@ -89,7 +89,7 @@
         "sources": "CBOE equity put/call"
       },
       "crowding": {
-        "status": "fresh",
+        "status": "partial",
         "sources": "SEC 13F sector IOp"
       }
     },

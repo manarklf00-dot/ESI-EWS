@@ -1,14 +1,14 @@
 [
   {
-    "id": 5806,
+    "id": 6752,
     "date": "2026-05-29",
-    "esi": 1.8545240014983992,
+    "esi": 1.8551126698333054,
     "analyst_sync": 0.29102703884373504,
-    "institutional_sync": 0.21856264418632088,
+    "institutional_sync": 0.43712528837264175,
     "retail_sync": 2.2613072985905607,
-    "crowding": 0.0,
-    "interaction": 0.0,
-    "stress_probability": 0.01,
+    "crowding": 0.43712528837264175,
+    "interaction": 0.810916660764625,
+    "stress_probability": 0.3333333333333333,
     "alert_level": "normal",
     "vxn": 23.403333333333336,
     "vix": 16.346666666666668

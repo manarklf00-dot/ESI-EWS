@@ -20,9 +20,7 @@ LAST_QUALITY: pd.DataFrame | None = None
 def _roll_zscore(s: pd.Series, window: int = ROLL_Z) -> pd.Series:
     mu = s.rolling(window, min_periods=26).mean()
     sd = s.rolling(window, min_periods=26).std()
-    z = (s - mu) / sd.replace(0, np.nan)
-    # Flat quarterly series (13F lag): treat as neutral rather than NaN
-    return z.fillna(0.0)
+    return (s - mu) / sd.replace(0, np.nan)
 
 
 def _avg_z(*series: pd.Series) -> pd.Series:
@@ -99,17 +97,19 @@ def build_weekly_frame() -> pd.DataFrame:
 
     panel_meta = validate_panel_quarterly()
     crowding_etf = _roll_zscore(etf)
-    crowding_iop = pd.Series(np.nan, index=week.index)
+    iop_sector = None
     if panel_meta:
         iop_sector = _sector_iop_weekly(week, PANEL_QUARTERLY_PATH)
-        crowding_iop = _roll_zscore(iop_sector)
-        week["crowding"] = crowding_iop.where(crowding_iop.notna(), crowding_etf)
+        crowding_level = _roll_zscore(iop_sector)
+        crowding_chg = _roll_zscore(iop_sector.pct_change(4))
+        week["crowding"] = _avg_z(crowding_level, crowding_chg, crowding_etf)
     else:
         week["crowding"] = crowding_etf
 
     quality = build_quality_flags(ts, week)
-    etf_crowding_used = crowding_iop.isna() if panel_meta else pd.Series(True, index=week.index)
-    quality.loc[etf_crowding_used, "crowding_quality"] = QUALITY_FALLBACK
+    if iop_sector is not None:
+        iop_flat = iop_sector.diff().fillna(0).abs() < 1e-9
+        quality.loc[iop_flat, "crowding_quality"] = QUALITY_PARTIAL
     for i in quality.index:
         vals = [
             quality.at[i, "analyst_quality"],
