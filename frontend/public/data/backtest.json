@@ -1,32 +1,32 @@
 [
   {
-    "id": 28,
+    "id": 37,
     "model": "ESI-EWS",
-    "auc": 0.6273644388398487,
-    "precision_score": 0.1111111111111111,
-    "recall": 0.01639344262295082,
-    "lead_weeks_mean": 29.475409836065573,
-    "n_obs": 152,
-    "updated_at": "2026-06-08T16:09:00.818063+00:00"
+    "auc": 0.5562776548672567,
+    "precision_score": 0.33884297520661155,
+    "recall": 0.640625,
+    "lead_weeks_mean": 2.8125,
+    "n_obs": 177,
+    "updated_at": "2026-06-08T16:21:22.079322+00:00"
   },
   {
-    "id": 29,
+    "id": 38,
     "model": "VIX",
-    "auc": 0.710322464420825,
+    "auc": 0.7451603982300885,
     "precision_score": null,
     "recall": null,
     "lead_weeks_mean": null,
-    "n_obs": 152,
-    "updated_at": "2026-06-08T16:09:00.821772+00:00"
+    "n_obs": 177,
+    "updated_at": "2026-06-08T16:21:22.083181+00:00"
   },
   {
-    "id": 30,
+    "id": 39,
     "model": "VXN",
-    "auc": 0.659971176364619,
+    "auc": 0.7083102876106195,
     "precision_score": null,
     "recall": null,
     "lead_weeks_mean": null,
-    "n_obs": 152,
-    "updated_at": "2026-06-08T16:09:00.825561+00:00"
+    "n_obs": 177,
+    "updated_at": "2026-06-08T16:21:22.086444+00:00"
   }
 ]

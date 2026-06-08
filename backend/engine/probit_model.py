@@ -10,29 +10,40 @@ from backend.config import TRAIN_END
 FEATURES = ["esi", "crowding", "interaction", "esi_persist"]
 
 
-def standardize_features(work: pd.DataFrame, train_end: str = TRAIN_END) -> tuple[pd.DataFrame, dict]:
-    out = work.copy()
-    train = out[out["week_end"] <= train_end]
-    moments = {}
+def _fit_moments(labeled: pd.DataFrame, train_end: str = TRAIN_END) -> dict:
+    train = labeled[labeled["week_end"] <= train_end]
+    moments: dict = {}
     for c in FEATURES:
         mu = float(train[c].mean())
         sd = float(train[c].std())
         moments[c] = {"mean": mu, "std": sd if sd > 0 else 1.0}
-        out[c] = (out[c] - mu) / moments[c]["std"]
-
-    corr = out.loc[out["week_end"] <= train_end, "esi"].corr(
-        out.loc[out["week_end"] <= train_end, "stress"]
-    )
+    corr = train["esi"].corr(train["stress"])
     moments["flip_esi"] = corr < 0
-    if moments["flip_esi"]:
+    return moments
+
+
+def apply_standardization(work: pd.DataFrame, moments: dict) -> pd.DataFrame:
+    out = work.copy()
+    for c in FEATURES:
+        mu = moments[c]["mean"]
+        sd = moments[c]["std"]
+        out[c] = (out[c] - mu) / sd
+    if moments.get("flip_esi"):
         out["esi"] *= -1
         out["interaction"] *= -1
-    return out, moments
+    return out
+
+
+def standardize_features(work: pd.DataFrame, train_end: str = TRAIN_END) -> tuple[pd.DataFrame, dict]:
+    moments = _fit_moments(work, train_end)
+    return apply_standardization(work, moments), moments
 
 
 def fit_probit(df: pd.DataFrame):
-    work = df.dropna(subset=FEATURES + ["stress"]).copy()
-    work_z, moments = standardize_features(work)
+    labeled = df.dropna(subset=FEATURES + ["stress"]).copy()
+    all_work = df.dropna(subset=FEATURES).copy()
+    moments = _fit_moments(labeled)
+    work_z = apply_standardization(labeled, moments)
     train = work_z[work_z["week_end"] <= TRAIN_END]
     test = work_z[work_z["week_end"] > TRAIN_END]
 
@@ -45,7 +56,9 @@ def fit_probit(df: pd.DataFrame):
     calibrator.fit(raw_probs, y_train)
     moments["calibrator"] = calibrator
 
-    return res, train, test, work_z, moments
+    all_z = apply_standardization(all_work, moments)
+    all_z["stress_probability"] = predict_proba(res, all_z, moments)
+    return res, train, test, all_z, moments
 
 
 def predict_proba(res, frame: pd.DataFrame, moments: dict | None = None) -> np.ndarray:

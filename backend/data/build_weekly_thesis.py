@@ -19,6 +19,17 @@ def _roll_zscore(s: pd.Series, window: int = ROLL_Z) -> pd.Series:
     return (s - mu) / sd.replace(0, np.nan)
 
 
+def _avg_z(*series: pd.Series) -> pd.Series:
+    """Average rolling z-scores, using only non-NaN components each week."""
+    stacked = pd.concat(series, axis=1)
+    return stacked.mean(axis=1, skipna=True)
+
+
+def _ffill_quarterly(s: pd.Series, limit: int = 13) -> pd.Series:
+    """Carry last known quarterly value forward (max ~1 quarter of weeks)."""
+    return s.ffill(limit=limit)
+
+
 def _sector_iop_weekly(weekly: pd.DataFrame, panel_path: str) -> pd.Series:
     """Map quarterly sector-mean IOp to weeks (constant within calendar quarter)."""
     panel = pd.read_csv(panel_path)
@@ -35,7 +46,8 @@ def _sector_iop_weekly(weekly: pd.DataFrame, panel_path: str) -> pd.Series:
     out["year"] = out["week_end"].dt.year
     out["quarter"] = out["week_end"].dt.quarter
     out = out.merge(sector_q, on=["year", "quarter"], how="left")
-    return out["iop_sector"]
+    # 13F panel lags ~45 days — hold last quarter until new filing arrives
+    return _ffill_quarterly(out["iop_sector"])
 
 
 def build_weekly_frame() -> pd.DataFrame:
@@ -56,17 +68,15 @@ def build_weekly_frame() -> pd.DataFrame:
     week["return_sector"] = ts["return_sector"]
 
     # Analyst: consensus (low dispersion) + directional upgrades
-    disp = ts["eps_dispersion_sector"].astype(float)
+    disp = _ffill_quarterly(ts["eps_dispersion_sector"].astype(float), limit=4)
     upgrades = ts["net_upgrades_sector"].astype(float)
-    week["analyst_sync"] = (_roll_zscore(-disp) + _roll_zscore(upgrades)) / 2
+    week["analyst_sync"] = _avg_z(_roll_zscore(-disp), _roll_zscore(upgrades))
 
-    # Institutional: positioning change + fund flows
-    diop = ts["delta_iop_sector"].astype(float) if "delta_iop_sector" in ts.columns else pd.Series(np.nan, index=ts.index)
+    # Institutional: positioning change + fund flows (ETF alone when ΔIOp not yet filed)
+    diop_raw = ts["delta_iop_sector"].astype(float) if "delta_iop_sector" in ts.columns else pd.Series(np.nan, index=ts.index)
+    diop = _ffill_quarterly(diop_raw, limit=13)
     etf = ts["etf_flow"].astype(float)
-    if diop.notna().sum() >= 50:
-        week["institutional_sync"] = (_roll_zscore(diop) + _roll_zscore(etf)) / 2
-    else:
-        week["institutional_sync"] = _roll_zscore(etf)
+    week["institutional_sync"] = _avg_z(_roll_zscore(diop), _roll_zscore(etf))
 
     # Retail: CBOE equity put/call sentiment
     week["retail_sync"] = _roll_zscore(ts["retail_sentiment"].astype(float))
@@ -79,13 +89,15 @@ def build_weekly_frame() -> pd.DataFrame:
     X = StandardScaler().fit_transform(valid)
     week.loc[valid.index, "esi"] = PCA(n_components=1).fit_transform(X).ravel()
 
-    # Crowding from SEC 13F sector IOp
+    # Crowding from SEC 13F sector IOp; ETF flows when 13F panel hasn't updated yet
     panel_meta = validate_panel_quarterly()
+    crowding_etf = _roll_zscore(etf)
     if panel_meta:
         iop_sector = _sector_iop_weekly(week, PANEL_QUARTERLY_PATH)
-        week["crowding"] = _roll_zscore(iop_sector)
+        crowding_iop = _roll_zscore(iop_sector)
+        week["crowding"] = crowding_iop.fillna(crowding_etf)
     else:
-        week["crowding"] = _roll_zscore(etf)
+        week["crowding"] = crowding_etf
 
     week["interaction"] = week["esi"] * week["crowding"]
     week["esi_persist"] = week["esi"].clip(lower=0).rolling(8, min_periods=4).mean()

@@ -73,13 +73,17 @@ def run_backtest(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
 
     work_z["alert_level"] = work_z["stress_probability"].apply(lambda p: _alert_levels(p, alert_thr))
 
-    raw = df.dropna(subset=FEATURES + ["stress"]).copy()
-    full = raw.merge(
+    # Score every week with model features (incl. latest — stress label unknown until horizon passes)
+    scored = df.dropna(subset=FEATURES).copy()
+    full = scored.merge(
         work_z[["week_end", "stress_probability", "alert_level"]],
         on="week_end",
+        how="left",
     )
 
-    test_scored = full[full["week_end"] > train["week_end"].max()].copy()
+    test_scored = full[
+        (full["week_end"] > train["week_end"].max()) & full["stress"].notna()
+    ].copy()
     y_test = test_scored["stress"].astype(int)
     p_test = test_scored["stress_probability"]
     pred_test = (p_test >= alert_thr["elevated"]).astype(int)
