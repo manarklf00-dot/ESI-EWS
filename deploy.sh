@@ -7,10 +7,9 @@ PY="${PY:-../sfai/.venv/bin/python}"
 echo "=== 1/4 Refresh real data ==="
 "$PY" refresh_data.py
 
-echo "=== 2/4 Build frontend (API fallback to static) ==="
+echo "=== 2/4 Build frontend (static thesis JSON + API backup) ==="
 cd frontend
-NEXT_PUBLIC_STATIC_DEPLOY=false \
-  NEXT_PUBLIC_API_URL="${NEXT_PUBLIC_API_URL:-https://esi-ews-api.onrender.com}" \
+NEXT_PUBLIC_API_URL="${NEXT_PUBLIC_API_URL:-https://esi-ews-api.onrender.com}" \
   npm run build
 cd ..
 

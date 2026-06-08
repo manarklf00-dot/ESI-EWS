@@ -1,8 +1,8 @@
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "";
-const FORCE_STATIC = process.env.NEXT_PUBLIC_STATIC_DEPLOY === "true";
+const API_TIMEOUT_MS = 8000;
 
 async function fetchStatic<T>(staticFile: string): Promise<T> {
-  const res = await fetch(`/data/${staticFile}`);
+  const res = await fetch(`/data/${staticFile}`, { cache: "no-store" });
   if (!res.ok) throw new Error(`Static ${staticFile}: ${res.status}`);
   const data = await res.json();
   if (staticFile === "current.json") return (Array.isArray(data) ? data[0] : data) as T;
@@ -11,20 +11,24 @@ async function fetchStatic<T>(staticFile: string): Promise<T> {
 }
 
 async function fetchApi<T>(path: string): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, { cache: "no-store" });
-  if (!res.ok) throw new Error(`API ${path}: ${res.status}`);
-  return res.json() as Promise<T>;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), API_TIMEOUT_MS);
+  try {
+    const res = await fetch(`${API_BASE}${path}`, { cache: "no-store", signal: ctrl.signal });
+    if (!res.ok) throw new Error(`API ${path}: ${res.status}`);
+    return (await res.json()) as T;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
-/** Try live cloud API; fall back to bundled real data so demo always works globally. */
+/** Bundled thesis JSON first (instant on Cloudflare); live API if reachable within 8s. */
 async function fetchJson<T>(path: string, staticFile: string): Promise<T> {
-  if (FORCE_STATIC || !API_BASE) {
-    return fetchStatic<T>(staticFile);
-  }
   try {
-    return await fetchApi<T>(path);
-  } catch {
-    return fetchStatic<T>(staticFile);
+    return await fetchStatic<T>(staticFile);
+  } catch (staticErr) {
+    if (!API_BASE) throw staticErr;
+    return fetchApi<T>(path);
   }
 }
 
