@@ -42,13 +42,18 @@ def test_validates_thesis_weekly(thesis_csvs):
 
 
 def test_build_weekly_thesis(thesis_csvs):
-    from backend.data.build_weekly_thesis import build_weekly_frame
+    import backend.data.build_weekly_thesis as bw
+    from backend.data.data_quality import quality_summary
 
-    frame = build_weekly_frame()
+    frame = bw.build_weekly_frame()
     assert len(frame) >= 100
     for col in ["esi", "analyst_sync", "institutional_sync", "retail_sync", "crowding"]:
         assert col in frame.columns
         assert frame[col].notna().sum() > 50
+    assert bw.LAST_QUALITY is not None
+    summary = quality_summary(bw.LAST_QUALITY, frame["date"].max())
+    assert summary["overall"] in ("fresh", "partial", "fallback")
+    assert "analyst" in summary["agents"]
 
 
 def test_rejects_missing_thesis():

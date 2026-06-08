@@ -59,7 +59,6 @@ def estimate_lead_weeks(frame: pd.DataFrame, prob_col: str = "stress_probability
 def run_backtest(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     res, train, test, work_z, moments = fit_probit(df)
 
-    work_z["stress_probability"] = predict_proba(res, work_z, moments)
     train_mask = work_z["week_end"] <= train["week_end"].max()
     y_train = train["stress"].astype(int).values
     p_train = work_z.loc[train_mask, "stress_probability"].values

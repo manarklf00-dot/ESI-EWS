@@ -87,6 +87,16 @@ export type DataMeta = {
   diagnostics?: {
     granger?: { conclusion: string; min_pvalue: number };
     interaction_lr?: { pvalue: number; interaction_significant: boolean };
+    data_quality?: {
+      overall: string;
+      forecast_date: string;
+      agents: Record<string, { status: string; sources: string }>;
+    };
+  };
+  data_quality?: {
+    overall: string;
+    forecast_date: string;
+    agents: Record<string, { status: string; sources: string }>;
   };
 };
 

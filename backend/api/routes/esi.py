@@ -84,6 +84,7 @@ def meta():
         with open(diag_path) as f:
             diag = json.load(f)
 
+    data_quality = (diag or {}).get("data_quality")
     return {
         "data_source": DATA_SOURCE,
         "forecast_date": forecast_date,
@@ -92,4 +93,5 @@ def meta():
         "market": market_meta or None,
         "refresh": get_refresh_status(),
         "diagnostics": diag or None,
+        "data_quality": data_quality,
     }

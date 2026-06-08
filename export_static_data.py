@@ -47,7 +47,10 @@ def export():
             meta["market"] = json.load(f)
     if os.path.isfile(DIAG_PATH):
         with open(DIAG_PATH) as f:
-            meta["diagnostics"] = json.load(f)
+            diag = json.load(f)
+            meta["diagnostics"] = diag
+            if "data_quality" in diag:
+                meta["data_quality"] = diag["data_quality"]
 
     with open(os.path.join(OUT_DIR, "meta.json"), "w") as f:
         json.dump(meta, f, indent=2)

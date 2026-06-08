@@ -65,5 +65,7 @@ def predict_proba(res, frame: pd.DataFrame, moments: dict | None = None) -> np.n
     X = sm.add_constant(frame[FEATURES].astype(float), has_constant="add")
     raw = np.asarray(res.predict(X))
     if moments and "calibrator" in moments:
-        return moments["calibrator"].predict(raw)
-    return raw
+        probs = moments["calibrator"].predict(raw)
+        # Isotonic can collapse tail probs to exactly 0/1 — keep interpretable range
+        return np.clip(probs, 0.01, 0.99)
+    return np.clip(raw, 0.01, 0.99)

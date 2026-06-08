@@ -13,18 +13,25 @@ import {
 } from "recharts";
 import { AgentCard } from "@/components/AgentCard";
 import { PageHeader } from "@/components/PageHeader";
-import { api, ComponentRow, CurrentScore } from "@/lib/api";
+import { api, ComponentRow, CurrentScore, DataMeta } from "@/lib/api";
 
 export default function ComponentsPage() {
   const [series, setSeries] = useState<ComponentRow[]>([]);
   const [current, setCurrent] = useState<CurrentScore | null>(null);
+  const [meta, setMeta] = useState<DataMeta | null>(null);
 
   useEffect(() => {
-    Promise.all([api.components(), api.current().catch(() => null)]).then(([r, c]) => {
-      setSeries(r.series);
-      setCurrent(c);
-    });
+    Promise.all([api.components(), api.current().catch(() => null), api.meta().catch(() => null)]).then(
+      ([r, c, m]) => {
+        setSeries(r.series);
+        setCurrent(c);
+        setMeta(m);
+      }
+    );
   }, []);
+
+  const dq = meta?.data_quality ?? meta?.diagnostics?.data_quality;
+  const agentQ = (key: string) => dq?.agents?.[key]?.status as "fresh" | "partial" | "fallback" | undefined;
 
   const latest = current ?? series[series.length - 1];
 
@@ -37,9 +44,10 @@ export default function ComponentsPage() {
           <AgentCard
             name="Analysts"
             role="EPS consensus"
-            proxy="DoltHub dispersion · net upgrades"
+            proxy="DoltHub dispersion · revision · upgrades"
             value={latest.analyst_sync}
             color="#34d399"
+            quality={agentQ("analyst")}
           />
           <AgentCard
             name="Institutions"
@@ -47,6 +55,7 @@ export default function ComponentsPage() {
             proxy="SEC 13F ΔIOp · ETF flows"
             value={latest.institutional_sync}
             color="#f97316"
+            quality={agentQ("institutional")}
           />
           <AgentCard
             name="Retail"
@@ -54,6 +63,7 @@ export default function ComponentsPage() {
             proxy="CBOE equity put/call"
             value={latest.retail_sync}
             color="#a78bfa"
+            quality={agentQ("retail")}
           />
         </div>
       )}

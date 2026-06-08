@@ -1,7 +1,7 @@
 {
   "data_source": "thesis_panel",
   "forecast_date": "2026-05-29",
-  "exported_at": "2026-06-08T16:21:22.246309+00:00",
+  "exported_at": "2026-06-08T16:49:05.422729+00:00",
   "mock_data": false,
   "market": {
     "source": "thesis_panel",
@@ -22,27 +22,81 @@
       "retail": true,
       "retail:retail_sentiment": 335
     },
-    "validated_at": "2026-06-08T16:21:21.612954+00:00"
+    "validated_at": "2026-06-08T16:49:04.651407+00:00"
   },
   "diagnostics": {
     "granger": {
-      "min_pvalue": 0.9114973595996064,
+      "min_pvalue": 0.6738711454062002,
       "best_lag": 1,
       "conclusion": "no_granger"
     },
     "interaction_lr": {
-      "lr_statistic": 4.504479444901449,
-      "pvalue": 0.033806184655911564,
-      "interaction_significant": true
+      "lr_statistic": 2.8144589217397993,
+      "pvalue": 0.09341839157278653,
+      "interaction_significant": false
     },
-    "train_stress_rate": 0.6511627906976745,
+    "train_stress_rate": 0.6688311688311688,
     "test_stress_rate": 0.3615819209039548,
     "data_source": "thesis_panel",
     "alert_thresholds": {
-      "watch": 0.5865671641791045,
-      "elevated": 0.6865671641791045,
-      "high": 0.8065671641791045
+      "watch": 0.6241379310344828,
+      "elevated": 0.7241379310344828,
+      "high": 0.8441379310344828
     },
-    "optimal_train_threshold": 0.6865671641791045
+    "optimal_train_threshold": 0.7241379310344828,
+    "data_quality": {
+      "forecast_date": "2026-05-29",
+      "overall": "fallback",
+      "agents": {
+        "analyst": {
+          "status": "fallback",
+          "sources": "DoltHub EPS dispersion & revision \u00b7 yfinance net upgrades"
+        },
+        "institutional": {
+          "status": "partial",
+          "sources": "SEC 13F \u0394IOp \u00b7 ETF.com QQQ flows"
+        },
+        "retail": {
+          "status": "fresh",
+          "sources": "CBOE equity put/call"
+        },
+        "crowding": {
+          "status": "fresh",
+          "sources": "SEC 13F sector IOp"
+        }
+      },
+      "legend": {
+        "fresh": "All inputs observed for this week",
+        "partial": "Some quarterly inputs carried from last filing",
+        "fallback": "Proxy component used (e.g. ETF flows for crowding)"
+      }
+    }
+  },
+  "data_quality": {
+    "forecast_date": "2026-05-29",
+    "overall": "fallback",
+    "agents": {
+      "analyst": {
+        "status": "fallback",
+        "sources": "DoltHub EPS dispersion & revision \u00b7 yfinance net upgrades"
+      },
+      "institutional": {
+        "status": "partial",
+        "sources": "SEC 13F \u0394IOp \u00b7 ETF.com QQQ flows"
+      },
+      "retail": {
+        "status": "fresh",
+        "sources": "CBOE equity put/call"
+      },
+      "crowding": {
+        "status": "fresh",
+        "sources": "SEC 13F sector IOp"
+      }
+    },
+    "legend": {
+      "fresh": "All inputs observed for this week",
+      "partial": "Some quarterly inputs carried from last filing",
+      "fallback": "Proxy component used (e.g. ETF flows for crowding)"
+    }
   }
 }

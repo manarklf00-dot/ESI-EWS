@@ -5,6 +5,7 @@ import { AlertBadge } from "@/components/AlertBadge";
 import { MetricBar } from "@/components/MetricBar";
 import { PageHeader } from "@/components/PageHeader";
 import { RiskGauge } from "@/components/RiskGauge";
+import { DataQualityBadge } from "@/components/DataQualityBadge";
 import { StatCard } from "@/components/StatCard";
 import { api, CurrentScore, DataMeta } from "@/lib/api";
 
@@ -97,6 +98,13 @@ export default function DashboardPage() {
         <StatCard label="Data" value="Chapter 3 panel" description="DoltHub · SEC 13F · CBOE · ETF flows" accent="green" />
         <StatCard label="Estimator" value="Probit" description="ESI + Crowding + Interaction" accent="purple" />
       </div>
+
+      {(meta?.data_quality || meta?.diagnostics?.data_quality) && (
+        <DataQualityBadge
+          overall={(meta.data_quality ?? meta.diagnostics?.data_quality)?.overall}
+          agents={(meta.data_quality ?? meta.diagnostics?.data_quality)?.agents}
+        />
+      )}
 
       {meta?.market && (
         <p className="text-xs text-slate-600">Thesis data · week ending {meta.market.latest_week ?? meta.forecast_date}</p>

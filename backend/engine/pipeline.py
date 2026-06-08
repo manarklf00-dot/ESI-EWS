@@ -9,6 +9,7 @@ from backend.config import DATA_DIR
 from backend.db.database import clear_tables, get_conn, init_db
 from backend.engine.backtest import run_backtest
 from backend.engine.stress import label_stress_events
+from backend.config import USE_THESIS_DATA
 from backend.engine.synchronization import build_synchronization_frame
 
 
@@ -92,6 +93,14 @@ def run_pipeline(verbose: bool = True) -> dict:
     sync = build_synchronization_frame()
     labeled = label_stress_events(sync)
     scored, backtest, diag = run_backtest(labeled)
+
+    latest_date = scored["date"].max()
+    if USE_THESIS_DATA:
+        from backend.data.build_weekly_thesis import LAST_QUALITY
+        from backend.data.data_quality import quality_summary
+
+        if LAST_QUALITY is not None:
+            diag["data_quality"] = quality_summary(LAST_QUALITY, latest_date)
 
     os.makedirs(DATA_DIR, exist_ok=True)
     with open(os.path.join(DATA_DIR, "diagnostics.json"), "w") as f:
