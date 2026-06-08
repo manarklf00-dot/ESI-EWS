@@ -36,22 +36,22 @@ export default function ComponentsPage() {
         <div className="grid gap-4 md:grid-cols-3">
           <AgentCard
             name="Analysts"
-            role="Sector consensus"
-            proxy="Cross-sector ETF correlation"
+            role="EPS consensus"
+            proxy="DoltHub dispersion · net upgrades"
             value={latest.analyst_sync}
             color="#34d399"
           />
           <AgentCard
             name="Institutions"
-            role="Credit & flows"
-            proxy="HYG/LQD · SPY volume"
+            role="Ownership & flows"
+            proxy="SEC 13F ΔIOp · ETF flows"
             value={latest.institutional_sync}
             color="#f97316"
           />
           <AgentCard
             name="Retail"
             role="Sentiment herd"
-            proxy="VXN/VIX · IWM/SPY"
+            proxy="CBOE equity put/call"
             value={latest.retail_sync}
             color="#a78bfa"
           />

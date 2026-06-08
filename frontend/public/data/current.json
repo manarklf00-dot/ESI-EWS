@@ -1,16 +1,16 @@
 [
   {
-    "id": 2218,
-    "date": "2026-06-05",
-    "esi": 0.8935502216035047,
-    "analyst_sync": -0.7229319801774624,
-    "institutional_sync": 1.1377004118584644,
-    "retail_sync": 0.6829952508087962,
-    "crowding": 1.1518993219809974,
-    "interaction": 1.029279894421047,
-    "stress_probability": 0.43478260869565216,
-    "alert_level": "watch",
-    "vxn": 30.46999931335449,
-    "vix": 21.51000022888184
+    "id": 3899,
+    "date": "2025-12-19",
+    "esi": -0.08668470440164461,
+    "analyst_sync": 0.6143388819945912,
+    "institutional_sync": 0.8793774277742794,
+    "retail_sync": -1.4755729854208721,
+    "crowding": 0.10427389937896316,
+    "interaction": -0.009038952144472255,
+    "stress_probability": 0.0625,
+    "alert_level": "normal",
+    "vxn": 20.384,
+    "vix": 16.476
   }
 ]

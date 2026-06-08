@@ -38,7 +38,7 @@ export default function GuidePage() {
             </tr>
             <tr className="border-b border-slate-800">
               <td className="py-3 font-medium">Crowding</td>
-              <td className="py-3">Momentum and market concentration</td>
+              <td className="py-3">Sector institutional ownership (SEC 13F IOp)</td>
             </tr>
             <tr>
               <td className="py-3 font-medium">Interaction</td>
@@ -49,7 +49,7 @@ export default function GuidePage() {
       </div>
 
       <div className="card text-sm text-slate-400">
-        <p>Data: VIX, VXN, SPY, sector ETFs, HYG, LQD, QQQ, IWM via Yahoo Finance</p>
+        <p>Data: DoltHub EPS dispersion, yfinance upgrades, SEC 13F IOp, ETF.com flows, CBOE retail sentiment</p>
         <p className="mt-2">Estimator: Probit · Train ≤2022 · Test 2023+</p>
       </div>
     </div>

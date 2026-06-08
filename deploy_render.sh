@@ -69,12 +69,14 @@ else
       \"branch\": \"main\",
       \"autoDeploy\": \"yes\",
       \"serviceDetails\": {
-        \"env\": \"python\",
+        \"runtime\": \"python\",
         \"plan\": \"free\",
         \"region\": \"frankfurt\",
-        \"buildCommand\": \"pip install -r requirements.txt\",
-        \"startCommand\": \"bash start.sh\",
-        \"healthCheckPath\": \"/health\"
+        \"healthCheckPath\": \"/health\",
+        \"envSpecificDetails\": {
+          \"buildCommand\": \"pip install -r requirements.txt\",
+          \"startCommand\": \"bash start.sh\"
+        }
       }
     }" | python3 -m json.tool 2>/dev/null | head -25
 fi

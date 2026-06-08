@@ -94,12 +94,12 @@ export default function DashboardPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Horizon" value="13 weeks" description="Forward warning window" accent="blue" />
         <StatCard label="Stress event" value="VXN spike or −8%" description="Volatility or drawdown trigger" accent="orange" />
-        <StatCard label="Data" value="Yahoo Finance" description="VIX · VXN · SPY · sector ETFs" accent="green" />
+        <StatCard label="Data" value="Chapter 3 panel" description="DoltHub · SEC 13F · CBOE · ETF flows" accent="green" />
         <StatCard label="Estimator" value="Probit" description="ESI + Crowding + Interaction" accent="purple" />
       </div>
 
       {meta?.market && (
-        <p className="text-xs text-slate-600">Market data · {meta.market.latest_market_date}</p>
+        <p className="text-xs text-slate-600">Thesis data · week ending {meta.market.latest_week ?? meta.forecast_date}</p>
       )}
     </div>
   );

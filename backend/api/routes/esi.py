@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from fastapi import APIRouter, HTTPException
 
 from backend.cloud_refresh import get_refresh_status
-from backend.config import DATA_SOURCE, DB_PATH, MARKET_CACHE
+from backend.config import DATA_SOURCE, DB_PATH, THESIS_META_PATH
 
 router = APIRouter(prefix="/api/esi", tags=["esi"])
 
@@ -74,9 +74,8 @@ def meta():
     forecast_date = latest[0]["date"] if latest else None
 
     market_meta = {}
-    meta_path = MARKET_CACHE.replace(".csv", "_meta.json")
-    if os.path.isfile(meta_path):
-        with open(meta_path) as f:
+    if os.path.isfile(THESIS_META_PATH):
+        with open(THESIS_META_PATH) as f:
             market_meta = json.load(f)
 
     diag = {}

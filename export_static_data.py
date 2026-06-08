@@ -8,10 +8,10 @@ import sys
 from datetime import datetime, timezone
 
 sys.path.insert(0, ".")
-from backend.config import DATA_SOURCE, DB_PATH, MARKET_CACHE
+from backend.config import DATA_SOURCE, DB_PATH, THESIS_META_PATH
 
 OUT_DIR = os.path.join("frontend", "public", "data")
-META_CACHE = MARKET_CACHE.replace(".csv", "_meta.json")
+META_CACHE = THESIS_META_PATH
 DIAG_PATH = os.path.join(os.path.dirname(DB_PATH), "diagnostics.json")
 
 

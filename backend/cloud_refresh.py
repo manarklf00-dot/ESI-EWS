@@ -1,4 +1,4 @@
-"""Cloud-side data refresh — runs on the server, not your Mac."""
+"""Cloud-side refresh — validates thesis CSVs and reruns pipeline."""
 
 from __future__ import annotations
 
@@ -7,7 +7,8 @@ import logging
 import os
 from datetime import datetime, timezone
 
-from backend.data.fetch_market import fetch_prices
+from backend.config import USE_THESIS_DATA
+from backend.data.thesis_sync import ensure_thesis_csvs
 from backend.engine.pipeline import run_pipeline
 
 log = logging.getLogger("esi.refresh")
@@ -15,10 +16,19 @@ STATUS_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "refresh_sta
 
 
 def run_cloud_refresh() -> dict:
-    """Fetch real Yahoo data, rerun pipeline. Called on startup + weekly schedule."""
+    """Validate thesis CSVs (or fetch Yahoo), rerun pipeline. Startup + weekly schedule."""
     started = datetime.now(timezone.utc)
     try:
-        fetch_prices()
+        if USE_THESIS_DATA:
+            ensure_thesis_csvs()
+            from backend.data.validate_thesis import validate_timeseries_weekly
+
+            validate_timeseries_weekly()
+        else:
+            from backend.data.fetch_market import fetch_prices
+
+            fetch_prices()
+
         summary = run_pipeline(verbose=False)
         status = {
             "ok": True,
@@ -29,6 +39,7 @@ def run_cloud_refresh() -> dict:
             "n_alerts": summary.get("n_alerts"),
             "backtest_auc": summary.get("backtest"),
             "mock_data": False,
+            "data_source": "thesis_panel" if USE_THESIS_DATA else "yahoo_finance",
         }
     except Exception as exc:
         log.exception("Cloud refresh failed")

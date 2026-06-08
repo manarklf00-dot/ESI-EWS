@@ -1,0 +1,21 @@
+{
+  "source": "thesis_panel",
+  "agents": {
+    "analyst": "DoltHub EPS dispersion + yfinance net upgrades",
+    "institutional": "SEC 13F \u0394IOp + ETF.com QQQ flows",
+    "retail": "CBOE equity put/call sentiment"
+  },
+  "latest_week": "2026-05-29",
+  "n_weeks": 335,
+  "coverage": {
+    "analyst": true,
+    "analyst:eps_dispersion_sector": 330,
+    "analyst:net_upgrades_sector": 335,
+    "institutional": true,
+    "institutional:delta_iop_sector": 300,
+    "institutional:etf_flow": 335,
+    "retail": true,
+    "retail:retail_sentiment": 335
+  },
+  "validated_at": "2026-06-08T16:09:00.337665+00:00"
+}

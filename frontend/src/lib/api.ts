@@ -76,7 +76,14 @@ export type DataMeta = {
   forecast_date: string;
   exported_at: string;
   mock_data: boolean;
-  market?: { latest_market_date: string; age_days: number; validated_at: string };
+  market?: {
+    latest_week?: string;
+    latest_market_date?: string;
+    n_weeks?: number;
+    source?: string;
+    agents?: Record<string, string>;
+    validated_at?: string;
+  };
   diagnostics?: {
     granger?: { conclusion: string; min_pvalue: number };
     interaction_lr?: { pvalue: number; interaction_significant: boolean };

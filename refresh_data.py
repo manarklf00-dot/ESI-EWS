@@ -1,23 +1,38 @@
 #!/usr/bin/env python3
-"""Refresh free market data, rerun ESI-EWS, export static JSON."""
+"""Refresh thesis data, rerun ESI-EWS, export static JSON."""
 
 import subprocess
 import sys
 
 sys.path.insert(0, ".")
 
-from backend.data.fetch_market import fetch_prices
+from backend.config import USE_THESIS_DATA
+from backend.data.thesis_sync import ensure_thesis_csvs
 from backend.engine.pipeline import run_pipeline
 
 
 def main():
-    print("1/3 Fetching free market data (Yahoo Finance)…")
-    fetch_prices()
+    if USE_THESIS_DATA:
+        print("1/3 Validating Chapter 3 thesis CSVs…")
+        ensure_thesis_csvs()
+        from backend.data.validate_thesis import validate_panel_quarterly, validate_timeseries_weekly
+
+        meta = validate_timeseries_weekly()
+        panel = validate_panel_quarterly()
+        print(f"   {meta['n_weeks']} weeks · latest {meta['latest_week']}")
+        if panel:
+            print(f"   panel: {panel['iop_rows']} IOp rows for crowding")
+    else:
+        print("1/3 Fetching Yahoo Finance proxies…")
+        from backend.data.fetch_market import fetch_prices
+
+        fetch_prices()
+
     print("2/3 Running ESI-EWS pipeline…")
     run_pipeline(verbose=True)
     print("3/3 Exporting static JSON…")
     subprocess.run([sys.executable, "export_static_data.py"], check=True)
-    print("Done. Rebuild frontend: cd frontend && NEXT_PUBLIC_STATIC_DEPLOY=true npm run build")
+    print("Done.")
 
 
 if __name__ == "__main__":
